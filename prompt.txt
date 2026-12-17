@@ -1,0 +1,149 @@
+CONTEXTE DE PASSATION — PROJET « VOUS ÊTES LE CHEF DE PROJET ! »
+=================================================================
+
+Tu reprends un projet déjà fonctionnel. Lis ce fichier en entier avant de modifier quoi que ce soit, puis inspecte les fichiers du dossier.
+
+1. MISSION
+----------
+Le projet est un jeu narratif interactif pour une présentation universitaire en communication professionnelle.
+Thème : « La diversité des personnalités et le processus de communication ».
+Titre : « VOUS ÊTES LE CHEF DE PROJET ! »
+Sous-titre : « 9 décisions. Une équipe. Un projet à sauver. »
+
+Le public (une classe) incarne le chef de projet d'une équipe de 5 profils fictifs (Youssef l'analytique, Sara la créative, Amine le réservé, Lina la sociable, Karim l'orienté action) qui doit livrer une application en 5 jours.
+Le vote se fait À MAIN LEVÉE devant la salle : le présentateur lit la situation, recueille le vote, sélectionne la réponse majoritaire sur l'écran, valide, lit la conséquence, puis continue.
+Il ne doit y avoir ni compte, ni QR code, ni vote électronique, ni multijoueur, ni chronomètre obligatoire.
+
+CONTRAINTES NON NÉGOCIABLES
+----------------------------
+- HTML5, CSS3, JavaScript vanilla uniquement.
+- Aucun framework (pas de React/Vue/Angular), aucun backend, aucune base de données.
+- Aucune dépendance à Internet : le jeu doit fonctionner en ouvrant index.html localement (file://).
+- Exactement 9 étapes de décision par partie, exactement 3 choix (A, B, C) par étape.
+- 4 indicateurs dynamiques, toujours visibles pendant la partie : Confiance, Cohésion, Clarté, Avancement.
+- Valeurs initiales : 60 / 60 / 60 / 30. Bornes 0 à 100. Mises à jour cumulatives.
+- 5 personnages récurrents avec des styles de communication distincts.
+- Embranchements réels : les choix modifient la situation suivante, pas seulement les indicateurs.
+- Plusieurs fins calculées à partir de plusieurs indicateurs (pas uniquement la moyenne). Confiance et Cohésion évaluées séparément de l'Avancement.
+- Ne jamais afficher les conséquences avant la validation du choix.
+- Les profils et les chiffres sont pédagogiques et fictifs, à ne pas présenter comme des catégories scientifiques.
+
+ÉTAT ACTUEL : LE CŒUR DU JEU EST TERMINÉ ET TESTÉ
+--------------------------------------------------
+Fichiers présents :
+- index.html : structure des écrans (accueil, jeu, conséquence, fin), modale, topbar.
+- style.css : design sombre bleu nuit / violet, cartes, animations, responsive, prefers-reduced-motion.
+- script.js : configuration + personnages + 25 variantes narratives + 75 choix + logique + moteur + interface. Fichier autonome, commenté en sections.
+- assets/icons/*.svg et assets/images/ambient-grid.svg : ressources locales.
+- tests/run-tests.js : tests moteur Node.
+- tests/browser-smoke.js : test de fumée navigateur via Chromium CDP.
+- README.md : documentation complète (lancement, architecture, personnalisation, tests).
+- prompt.txt : ce fichier.
+
+Ce qui est déjà implémenté :
+- Accueil complet (titre, sous-titre, scénario, 5 personnages, 4 indicateurs, bouton Commencer, guide animateur, plein écran).
+- 9 étapes, 25 variantes (1 fixe + 3 par étape de 2 à 9), 75 choix.
+- Graphe narratif explicite : chaque choix a un champ `next` vers une variante de l'étape suivante. Convergences et divergences réelles.
+- Écran de jeu : tableau de bord collant avec 4 barres animées + delta, situation, personnages concernés, question, 3 grandes cartes de choix, validation désactivée avant sélection, climat d'équipe, progression 1/9.
+- Écran de conséquence : décision, conséquence immédiate, impact, transition, 4 variations (ancienne valeur → nouvelle valeur + delta), bouton Continuer.
+- Écran final : 4 fins (collaborative, tension, fragile, difficulty), indicateurs animés, décision la plus bénéfique / la plus coûteuse ou modeste, évolution globale, récapitulatif des 9 décisions, 3 enseignements, Rejouer, Retour accueil.
+- Confirmations avant de quitter ou de réinitialiser une partie en cours.
+- Raccourcis clavier : 1/2/3 ou A/B/C pour sélectionner, Entrée pour valider/continuer, Échap pour fermer une modale.
+- Guide de l'animateur, bouton plein écran.
+- Responsive : tableau de bord 4 colonnes sur ordinateur, 2 colonnes sur mobile (testé à 390 px).
+
+RÉSULTATS DES TESTS DÉJÀ OBTENUS
+--------------------------------
+- `node tests/run-tests.js` : 19 683 parcours explorés (3^9), 4 704 287 vérifications, 0 échec.
+  Répartition des fins : collaborative 2 558, tension 4 105, fragile 6 781, difficulty 6 239.
+- `node tests/browser-smoke.js` : 38 vérifications réussies, aucune erreur JS/console (Chromium headless).
+- Parcours de référence vérifiés :
+  - 9 × B → Fin 1 collaborative (100/100/100/65).
+  - 9 × A → Fin 4 difficulté (12/28/86/87).
+  - 9 × C → Fin 4 difficulté (5/16/16/34).
+  - ABCABCABC → Fin 2 tension (52/59/69/69).
+  - B partout sauf C à l'étape 8 → Fin 3 fragile (100/100/100/50).
+
+COMMENT LANCER ET TESTER
+-------------------------
+- Jeu : ouvrir index.html dans Chrome/Chromium/Edge/Firefox récent. Optionnel : `python3 -m http.server 4173 --bind 127.0.0.1` puis http://127.0.0.1:4173/index.html.
+- Tests moteur : `node tests/run-tests.js` (Node.js).
+- Test navigateur :
+  1. `python3 -m http.server 4173 --bind 127.0.0.1`
+  2. `chromium --headless=new --no-sandbox --remote-debugging-port=9222 about:blank`
+  3. `node tests/browser-smoke.js`
+  Les captures sont écrites dans /tmp/opencode/shots (variable SHOTS_DIR pour changer).
+  Penser à arrêter les deux processus lancés en arrière-plan après le test.
+
+ARCHITECTURE À CONNAÎTRE AVANT DE MODIFIER
+------------------------------------------
+Tout le contenu est dans script.js :
+- `CONFIG` : totalSteps, firstVariant 's1_crisis', initialState, indicators (key/label/short/icon/color/description), endings.thresholds.
+- `CHARACTERS` : 5 personnages.
+- `ENDINGS` : textes des 4 fins + 3 enseignements par fin.
+- `VARIANTS` : 25 variantes. Chaque variante : id, stage, scene, title, arrival, characters, situation, question, choices[3].
+  Chaque choix : id, letter, approach ('direct' | 'dialogue' | 'eviter'), label, short, decision, consequence, impact, deltas {trust, cohesion, clarity, progress}, next.
+- `applyDeltas()` : cumul + bornage 0–100. Les variations affichées sont les variations réellement appliquées.
+- `computeEndingId()` : ordre d'évaluation (voir README, section 2).
+- `validateGameData()` : vérifie 3 choix, ids uniques, deltas numériques, `next` vers l'étape suivante, atteignabilité de toutes les variantes.
+- `GameEngine` : reset/start/selectChoice/validate/continue/getEndingResult/getEffects.
+- UI : `boot()`, `renderHome()`, `buildDashboard()`, `updateDashboard()`, `renderGame()`, `renderConsequence()`, `handleValidate()`, `handleContinue()`, `renderFinal()`, `replayGame()`, `goHome()`, `confirmRestart()`, `openModal()`, `openGuide()`, `toggleFullscreen()`.
+- En bas de script.js : export `module.exports` pour les tests Node. Les fonctions UI ne s'exécutent que si `document` existe.
+
+RÈGLES À RESPECTER SI TU MODIFIES LES DONNÉES
+---------------------------------------------
+- Toujours 3 choix par variante, lettres A/B/C dans l'ordre, ids de choix uniques.
+- `next` doit exister et être à l'étape `stage + 1` ; à l'étape 9, `next: null`.
+- Toute variante doit rester atteignable depuis s1_crisis.
+- Ne pas casser l'équilibre : B n'est pas systématiquement le meilleur choix.
+- Après toute modification de données ou de logique : relancer `node tests/run-tests.js` ET `node tests/browser-smoke.js`.
+- Si vous changez le HTML (ajout/suppression d'id), vérifier `cacheDom()` dans script.js.
+
+CE QU'IL RESTE À FAIRE (PAR ORDRE DE PRIORITÉ)
+----------------------------------------------
+Le jeu est jouable de bout en bout. Le travail restant est surtout de la validation humaine, de la finition et de la mise en dépôt. Ne refais pas l'existant sans raison.
+
+P0 — Valider sur le poste de présentation réel
+- Ouvrir index.html en file:// dans le navigateur qui servira en salle (pas seulement en headless).
+- Tester le bouton Plein écran, le bouton Guide, le parcours souris et le parcours clavier.
+- Projeter sur le vrai vidéoprojecteur : vérifier la lisibilité des textes secondaires (notamment `.indicator-desc`, `.keyboard-hint`, `.vote-help`) et le contraste du fond sombre en salle éclairée.
+- Faire une partie complète en conditions réelles (vote à main levée) et chronométrer la durée pour calibrer le temps de présentation.
+
+P1 — Relecture éditoriale et cohérence pédagogique
+- Relire les 25 variantes et 75 choix dans script.js (orthographe, accents, longueur des textes pour l'écran).
+- Vérifier que chaque conséquence est bien cohérente avec la variante précédente et que les transitions (`arrival`) se lisent naturellement.
+- Vérifier que tous les choix sont défendables / discutables et qu'aucune réponse n'est manifestement absurde.
+- Relire les 4 fins et les 12 enseignements.
+
+P1 — Audit d'accessibilité
+- Lancer un audit Lighthouse ou axe sur la page.
+- Vérifier le contraste des textes petits (variables `--muted-2`), les rôles ARIA des choix (radiogroup/radio), le piège de focus dans les modales, et le parcours clavier complet.
+- Si besoin, corriger le CSS ou les attributs ARIA sans changer l'architecture.
+
+P2 — Tests et mise en dépôt
+- Optionnel : ajouter des tests ciblés pour les variantes narratives et les fins ; le test existant couvre déjà les 19 683 parcours.
+- Initialiser le dépôt Git et proposer un premier commit propre. Ajouter éventuellement un `.gitignore` simple.
+- Optionnel : publier sur GitHub Pages ou GitLab Pages (site statique, aucun build). Vérifier que tous les chemins relatifs fonctionnent.
+- Ne pas inclure les captures /tmp/opencode/shots dans le dépôt.
+
+P2 — Améliorations optionnelles (seulement si le temps le permet)
+- Ajouter une impression / fiche animateur PDF ou Markdown réutilisant le guide.
+- Améliorer les fallbacks CSS pour `color-mix()` si le navigateur de la salle est ancien.
+- Ajouter une page de crédits / sources si l'enseignant le demande.
+
+CE QU'IL NE FAUT PAS FAIRE
+--------------------------
+- Ne pas ajouter de framework, de backend, de vote en ligne, de QR code, de compte ou de dépendance Internet.
+- Ne pas dépasser ou réduire le nombre de 9 décisions / 3 choix / 4 indicateurs.
+- Ne pas afficher les conséquences avant validation.
+- Ne pas réinitialiser les indicateurs entre deux questions.
+- Ne pas supprimer les tests existants.
+- Ne pas présenter les profils ou les chiffres comme des mesures scientifiques.
+
+COMMANDE RAPIDE DE VÉRIFICATION AVANT DE RENDRE
+------------------------------------------------
+    node --check script.js
+    node tests/run-tests.js
+    node tests/browser-smoke.js
+
+Si les deux suites passent et que la partie se déroule correctement en file:// sur le poste cible, le projet est prêt pour la présentation.

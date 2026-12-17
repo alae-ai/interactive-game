@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vous êtes le chef de projet ! — simulation narrative sur la diversité des personnalités et le processus de communication. 9 décisions, 4 indicateurs, plusieurs fins.">
+  <meta name="theme-color" content="#070b18">
+  <title>Vous êtes le chef de projet ! — 9 décisions. Une équipe. Un projet à sauver.</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="topbar" id="topbar">
+    <button class="brand" id="brand-btn" type="button" aria-label="Revenir à l'accueil">
+      <span class="brand-mark" aria-hidden="true">CP</span>
+      <span class="brand-text">
+        <strong>Chef de projet</strong>
+        <small>Simulation narrative</small>
+      </span>
+    </button>
+
+    <div class="topbar-progress" id="topbar-progress" aria-hidden="true">
+      <div class="step-track" id="step-track"></div>
+      <span class="step-count" id="step-count">1 / 9</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="guide-btn" type="button" title="Guide de l'animateur" aria-label="Ouvrir le guide de l'animateur">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v.01M9.2 9a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1-1.5 2.2"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>Guide</span>
+      </button>
+      <button class="icon-btn" id="fullscreen-btn" type="button" title="Passer en plein écran" aria-label="Passer en plein écran">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <span>Plein écran</span>
+      </button>
+      <button class="icon-btn" id="home-btn" type="button" title="Retour à l'accueil" aria-label="Retour à l'accueil" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg>
+        <span>Accueil</span>
+      </button>
+      <button class="icon-btn icon-btn-danger" id="reset-btn" type="button" title="Recommencer la partie" aria-label="Recommencer la partie" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3L3 8M3 3v5h5"/></svg>
+        <span>Recommencer</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================ ACCUEIL ============================ -->
+    <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
+      <div class="home-wrap">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Simulation narrative · Communication professionnelle</div>
+            <h1 id="home-title">Vous êtes<br><span class="gradient-text">le chef de projet&nbsp;!</span></h1>
+            <p class="subtitle">9 décisions. Une équipe. Un projet à sauver.</p>
+            <p class="lead">
+              À cinq jours de la livraison, l'application <strong>Nexus</strong> prend du retard.
+              Cinq personnalités, cinq façons de communiquer, et un public qui doit trancher.
+              Chaque décision aura une conséquence sur la confiance, la cohésion, la clarté et l'avancement.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="start-btn" type="button">
+                Commencer le jeu
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <a class="btn btn-ghost btn-lg" href="#team">Rencontrer l'équipe</a>
+            </div>
+            <div class="hero-meta" aria-label="Repères du jeu">
+              <span><strong>9</strong> décisions</span>
+              <span><strong>4</strong> indicateurs</span>
+              <span><strong>4</strong> fins</span>
+              <span><strong>0</strong> connexion requise</span>
+            </div>
+          </div>
+
+          <aside class="briefing-card" aria-label="Briefing du projet">
+            <div class="briefing-head">
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> Briefing projet</span>
+              <span class="briefing-ref">NEXUS · V0.9</span>
+            </div>
+            <div class="briefing-title">
+              <span class="briefing-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 13h3M8 16h6"/></svg>
+              </span>
+              <div>
+                <small>Application à livrer</small>
+                <strong>Nexus</strong>
+              </div>
+            </div>
+            <dl class="briefing-list">
+              <div><dt>Livraison</dt><dd><span class="tag tag-warn">J-5</span></dd></div>
+              <div><dt>Équipe</dt><dd>5 profils complémentaires</dd></div>
+              <div><dt>Avancement</dt><dd><span class="tag tag-info">30 %</span></dd></div>
+              <div><dt>Climat</dt><dd><span class="tag tag-danger">Tendu</span></dd></div>
+            </dl>
+            <blockquote class="briefing-quote">
+              « Le projet prend du retard. Les explications se croisent sans se rejoindre. À vous de décider comment la suite s'écrit. »
+            </blockquote>
+            <div class="briefing-team">
+              <div class="avatar-stack" id="briefing-avatars" aria-hidden="true"></div>
+              <span>Youssef, Sara, Amine, Lina et Karim</span>
+            </div>
+          </aside>
+        </div>
+
+        <section class="home-section" id="team" aria-labelledby="team-title">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">L'équipe</span>
+              <h2 id="team-title">Cinq personnalités, cinq styles de communication</h2>
+            </div>
+            <p>Des profils pédagogiques fictifs pour observer comment chacun perçoit, traite et transmet l'information.</p>
+          </div>
+          <div class="team-grid" id="team-grid"></div>
+          <p class="disclaimer">Ces profils sont des supports pédagogiques fictifs. Ils ne constituent pas des catégories scientifiques et ne résument pas une personne à un seul trait.</p>
+        </section>
+
+        <section class="home-section" aria-labelledby="indicators-title">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Le tableau de bord</span>
+              <h2 id="indicators-title">Quatre indicateurs pour lire les conséquences</h2>
+            </div>
+            <p>Valeurs de départ : 60 % pour la confiance, la cohésion et la clarté ; 30 % pour l'avancement. Elles évoluent à chaque décision, entre 0 et 100 %.</p>
+          </div>
+          <div class="indicator-grid" id="home-indicators"></div>
+        </section>
+
+        <section class="home-section" aria-labelledby="rules-title">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Comment jouer</span>
+              <h2 id="rules-title">Un vote à main levée, une décision, une conséquence</h2>
+            </div>
+          </div>
+          <div class="rules-grid">
+            <article class="rule-card">
+              <span class="rule-num">01</span>
+              <h3>Lire la situation</h3>
+              <p>Le présentateur lit le contexte et la question. Les personnages concernés sont affichés pour aider le public à se repérer.</p>
+            </article>
+            <article class="rule-card">
+              <span class="rule-num">02</span>
+              <h3>Voter à main levée</h3>
+              <p>Le public choisit entre les réponses A, B et C. Le présentateur sélectionne ensuite la réponse majoritaire sur l'écran.</p>
+            </article>
+            <article class="rule-card">
+              <span class="rule-num">03</span>
+              <h3>Observer les effets</h3>
+              <p>La conséquence s'affiche, les quatre indicateurs évoluent, puis la situation suivante s'adapte au choix effectué. Neuf décisions mènent à l'une des quatre fins.</p>
+            </article>
+          </div>
+        </section>
+
+        <footer class="home-footer">
+          <span>VOUS ÊTES LE CHEF DE PROJET ! · Simulation pédagogique hors ligne</span>
+          <span>Les chiffres sont des valeurs pédagogiques fictives, non des mesures scientifiques.</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ============================ JEU ============================ -->
+    <section id="screen-game" class="screen screen-game" aria-labelledby="question-title" hidden>
+      <div class="dashboard-shell" id="dashboard-shell">
+        <div class="dashboard" id="dashboard" aria-label="Indicateurs de l'équipe"></div>
+      </div>
+
+      <div class="game-wrap">
+        <div class="game-status">
+          <div>
+            <span class="section-kicker" id="step-kicker">Étape 1 sur 9</span>
+            <h2 id="scene-title">La réunion de crise</h2>
+          </div>
+          <div class="step-dots" id="step-dots" aria-hidden="true"></div>
+        </div>
+
+        <div class="play-grid">
+          <article class="scene-card" id="scene-card">
+            <div class="scene-topline">
+              <span class="scene-tag" id="scene-tag"></span>
+              <span class="scene-counter" id="scene-counter"></span>
+            </div>
+            <div class="character-row" id="scene-characters" aria-label="Personnages concernés"></div>
+            <p class="situation" id="situation"></p>
+            <div class="question-block">
+              <span class="question-label">Question</span>
+              <h3 id="question-title"></h3>
+            </div>
+            <div class="climate" id="climate"></div>
+          </article>
+
+          <article class="decision-card" id="decision-card" aria-label="Choix de décision">
+            <div class="decision-head">
+              <div>
+                <span class="section-kicker">Votre décision</span>
+                <h3>Quelle réponse l'emporte&nbsp;?</h3>
+              </div>
+              <span class="vote-badge"><span class="vote-dot" aria-hidden="true"></span> Vote à main levée</span>
+            </div>
+            <p class="vote-help">Recueillez le vote du public, puis sélectionnez la réponse majoritaire. Les conséquences restent masquées jusqu'à la validation.</p>
+            <div class="choices" id="choices" role="radiogroup" aria-labelledby="question-title"></div>
+            <button class="btn btn-primary btn-block btn-lg" id="validate-btn" type="button" disabled>
+              Valider la décision
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            </button>
+            <p class="keyboard-hint">Raccourcis : <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pour choisir, <kbd>Entrée</kbd> pour valider.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONSÉQUENCE ============================ -->
+    <section id="screen-consequence" class="screen screen-consequence" aria-labelledby="consequence-title" hidden>
+      <div class="dashboard-shell" id="dashboard-shell-consequence">
+        <div class="dashboard" id="dashboard-consequence" aria-label="Indicateurs de l'équipe"></div>
+      </div>
+
+      <div class="consequence-wrap">
+        <div class="consequence-heading">
+          <span class="badge badge-success" id="consequence-badge">Décision enregistrée</span>
+          <h2 id="consequence-title">Conséquence</h2>
+          <p id="consequence-subtitle"></p>
+        </div>
+
+        <div class="consequence-grid">
+          <article class="consequence-card">
+            <div class="chosen-decision">
+              <span class="choice-letter" id="consequence-letter">A</span>
+              <div>
+                <span class="section-kicker">Décision prise</span>
+                <p id="consequence-decision"></p>
+              </div>
+            </div>
+
+            <div class="consequence-section">
+              <h3><span class="consequence-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              </span> Conséquence immédiate</h3>
+              <p id="consequence-immediate"></p>
+            </div>
+
+            <div class="consequence-section">
+              <h3><span class="consequence-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span> Impact sur l'équipe</h3>
+              <p id="consequence-impact"></p>
+            </div>
+
+            <div class="consequence-section transition-box">
+              <span class="section-kicker">Transition narrative</span>
+              <p id="consequence-transition"></p>
+            </div>
+          </article>
+
+          <aside class="delta-card" aria-label="Mise à jour des indicateurs">
+            <div class="delta-head">
+              <span class="section-kicker">Mise à jour</span>
+              <h3>Les indicateurs évoluent</h3>
+            </div>
+            <div class="delta-list" id="consequence-deltas"></div>
+            <p class="delta-note">Les variations sont cumulatives et bornées entre 0 % et 100 %.</p>
+            <button class="btn btn-primary btn-block btn-lg" id="continue-btn" type="button">
+              Continuer
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="keyboard-hint">Touche <kbd>Entrée</kbd> pour continuer.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FIN ============================ -->
+    <section id="screen-final" class="screen screen-final" aria-labelledby="final-title" hidden>
+      <div class="final-wrap" id="final-wrap"></div>
+    </section>
+  </main>
+
+  <div class="modal-root" id="modal-root" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
